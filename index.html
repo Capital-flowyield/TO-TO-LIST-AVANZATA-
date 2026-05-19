@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Do List</title>
+
+    <!-- FONT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:'Inter',sans-serif;
+            background:#0f172a;
+            color:white;
+
+            min-height:100vh;
+
+            display:flex;
+            justify-content:center;
+            align-items:flex-start;
+
+            padding:40px 20px;
+
+            transition:0.3s;
+        }
+
+        /* LIGHT MODE */
+        body.light{
+            background:#f1f5f9;
+            color:#111827;
+        }
+
+        .container{
+            width:100%;
+            max-width:700px;
+
+            background:#111827;
+
+            padding:30px;
+
+            border-radius:20px;
+
+            box-shadow:0 10px 30px rgba(0,0,0,0.3);
+
+            transition:0.3s;
+        }
+
+        body.light .container{
+            background:white;
+        }
+
+        /* HEADER */
+        .header{
+            text-align:center;
+            margin-bottom:30px;
+        }
+
+        .header h1{
+            font-size:40px;
+            margin-bottom:10px;
+        }
+
+        .header p{
+            color:#94a3b8;
+        }
+
+        /* INPUT */
+        .input-section{
+            display:flex;
+            gap:10px;
+
+            margin-bottom:25px;
+        }
+
+        .input-section input{
+            flex:1;
+
+            padding:15px;
+
+            border:none;
+
+            border-radius:12px;
+
+            font-size:16px;
+
+            outline:none;
+        }
+
+        .input-section button{
+            padding:15px 20px;
+
+            border:none;
+
+            border-radius:12px;
+
+            background:#2563eb;
+
+            color:white;
+
+            cursor:pointer;
+
+            font-weight:600;
+
+            transition:0.2s;
+        }
+
+        .input-section button:hover{
+            transform:scale(1.03);
+        }
+
+        /* FILTRI */
+        .filter-section{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+
+            margin-bottom:30px;
+        }
+
+        .filters{
+            display:flex;
+            gap:10px;
+        }
+
+        .filter-btn{
+            border:none;
+
+            padding:10px 16px;
+
+            border-radius:10px;
+
+            background:#1e293b;
+
+            color:white;
+
+            cursor:pointer;
+
+            transition:0.2s;
+        }
+
+        .filter-btn:hover{
+            background:#334155;
+        }
+
+        /* DARK MODE BUTTON */
+        #themeToggle{
+            border:none;
+
+            width:45px;
+            height:45px;
+
+            border-radius:50%;
+
+            cursor:pointer;
+
+            font-size:18px;
+
+            background:#1e293b;
+
+            color:white;
+        }
+
+        /* TASK LIST */
+        #taskList{
+            list-style:none;
+
+            display:flex;
+            flex-direction:column;
+
+            gap:15px;
+        }
+
+        .task-item{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+
+            background:#1e293b;
+
+            padding:18px;
+
+            border-radius:14px;
+
+            transition:0.3s;
+        }
+
+        body.light .task-item{
+            background:#e2e8f0;
+        }
+
+        .task-left{
+            display:flex;
+            align-items:center;
+
+            gap:15px;
+        }
+
+        .task-text.completed{
+            text-decoration:line-through;
+            opacity:0.6;
+        }
+
+        /* DELETE BUTTON */
+        .delete-btn{
+            border:none;
+
+            background:#ef4444;
+
+            color:white;
+
+            padding:10px 14px;
+
+            border-radius:10px;
+
+            cursor:pointer;
+
+            transition:0.2s;
+        }
+
+        .delete-btn:hover{
+            transform:scale(1.05);
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+        <header class="header">
+
+            <h1>TO DO LIST</h1>
+
+            <p>Organizza la tua giornata</p>
+
+        </header>
+
+
+        <!-- INPUT -->
+        <section class="input-section">
+
+            <input 
+                type="text" 
+                id="taskInput"
+                placeholder="Scrivi una task..."
+            >
+
+            <button id="addButton">
+                AGGIUNGI
+            </button>
+
+        </section>
+
+
+        <!-- FILTRI -->
+        <section class="filter-section">
+
+            <div class="filters">
+
+                <button class="filter-btn" data-filter="all">
+                    Tutti
+                </button>
+
+                <button class="filter-btn" data-filter="active">
+                    Da Fare
+                </button>
+
+                <button class="filter-btn" data-filter="completed">
+                    Completati
+                </button>
+
+            </div>
+
+
+            <!-- DARK MODE -->
+            <button id="themeToggle">
+                🌙
+            </button>
+
+        </section>
+
+
+        <!-- TASK LIST -->
+        <section class="task-section">
+
+            <ul id="taskList"></ul>
+
+        </section>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
